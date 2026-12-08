@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:16:16.968635+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "098136fd5828bf8b73d8f3c214042146dcaa7ef97fa181855730bb0399b641ef"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "f8b830985f15a36cfe02140d850147cbf9ce97e16ee1031567ee87d31a641a81"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "8b79afb93dc4ac3314c59aa144e51072e0b83bdd78764ec0728fc55fb1110091"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "frozen_te_ood_by_truth.csv",
+      "sha256": "cf7d5ff41c11c8ba679587c97329c9de35f19679ab7e973f818a326ef94e15b9"
+    }
+  ],
+  "notes": "Disaggregated OOD parameter errors across 4 held-out truth settings (10 seeds per setting)."
+}

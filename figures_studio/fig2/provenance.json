@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:16:13.272217+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "adb299034162f819d5c4daa5fd0516259daeeed8336d28edb03da46867a3c046"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "2732d7c9b54dbcb1706c1288d49bae7c6e25b0e01999a490888fb3225c793ba9"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "7e0f0cb2300c8e7d6a06aa9365a2cc20cf2dd65b5e9b44414aa1128410b5537c"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "frozen_asym_ratios.csv",
+      "sha256": "f0485129a593ab09101fab2260ca65e4ee04b17a102c9a7862649caf3178206e"
+    }
+  ],
+  "notes": "Small-current determinant ratio convergence and 25-point nonlinear grid conditioning floor."
+}

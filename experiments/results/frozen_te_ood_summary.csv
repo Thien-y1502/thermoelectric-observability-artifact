@@ -1,0 +1,5 @@
+strategy,k0_rmse,a_rmse,pooled_rmse
+Two-current fixed (0.25-1.00),0.026471,0.001230,0.018738
+Two-current guided (0.10-1.25),,,0.011154
+One-current V-T,0.009937,0.001219,0.007079
+Voltage-only ridge,0.254902,0.001209,0.180245

@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:16:15.018244+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "2d1e45dcf518774e99b35525fb1c972969483b14a3e04f82675b595c7d02dfca"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "21218614dc796b4846d29b87fecedf31c14ae10ec5a50712960a3e0c487dca35"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "220cfc4c8e048891688c4a0b1a1f3455e45b8b8d08caeccfa3aa52c636159445"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "frozen_te_real_holdout.csv",
+      "sha256": "1fb8699a6042c8d49c807b7e71741795e4ea8f2d682a96c6eb483e543d5037ab"
+    }
+  ],
+  "notes": "Mean vs median relative extrapolation RMSE across 177 digitized teMatDb material records (70% fit / 30% holdout)."
+}

@@ -1,0 +1,4 @@
+property,deg1_mean,deg1_median,deg3_mean,deg3_median
+alpha,0.127,0.091,0.173,0.066
+rho,0.185,0.112,0.346,0.091
+kappa,0.282,0.162,7.697,0.100

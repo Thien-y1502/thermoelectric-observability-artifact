@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T19:16:16.029147+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "78aedc8d7af4896dde9fd7a1549f04b6b41f8c259bb841c3f6d43402113a33d8"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "a3fef803e4b67ebc66e740d6e142c6569ebcf99ddb8f2f307c67775414853c3c"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "d7ff69c2b002663a22495bcbb8ebb0b09bbabcc4fc9cbc3bc48dc944de9db56a"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "frozen_te_grid_25.csv",
+      "sha256": "8ca83359607a7c4aeb680eb69c4ef82c275a10294b03349a7d2409a5e787c467"
+    }
+  ],
+  "notes": "Complete 25-point nonlinear sensitivity singular values comparing fixed and guided two-current pairs."
+}

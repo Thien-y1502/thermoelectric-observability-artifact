@@ -1,0 +1,17 @@
+truth_setting,strategy,rmse_k0,rmse_a,pooled_rmse
+0,Fixed two voltage,0.00908,0.00093,0.00645
+0,Guided two voltage,0.00640,0.00123,0.00461
+0,One-current V-T,0.00242,0.00091,0.00183
+0,Voltage-only ridge,0.20010,0.00075,0.14150
+1,Fixed two voltage,0.01379,0.00113,0.00978
+1,Guided two voltage,0.00495,0.00148,0.00365
+1,One-current V-T,0.01335,0.00113,0.00947
+1,Voltage-only ridge,0.20009,0.00111,0.14149
+2,Fixed two voltage,0.02923,0.00160,0.02070
+2,Guided two voltage,0.01558,0.00135,0.01106
+2,One-current V-T,0.00694,0.00157,0.00503
+2,Voltage-only ridge,0.29989,0.00167,0.21206
+3,Fixed two voltage,0.04094,0.00116,0.02896
+3,Guided two voltage,0.02606,0.00158,0.01846
+3,One-current V-T,0.01276,0.00116,0.00906
+3,Voltage-only ridge,0.29981,0.00112,0.21200
