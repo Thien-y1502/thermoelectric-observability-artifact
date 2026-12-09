@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility CSV ledgers and publication-grade V2 figures for thermoelectric current-pair determinant convergence, 25-point rank grids, 40-case OOD recovery, and 177-record teMatDb holdout.
+Reproducibility CSVs, V2 vector figures, and scripts for 37_J47.
 
 ## Repository Structure
 

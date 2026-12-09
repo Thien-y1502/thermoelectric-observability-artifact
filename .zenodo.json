@@ -1,16 +1,13 @@
 {
   "title": "Current-Pair Voltage Observability in a Reduced Thermoelectric Boundary-Value Inverse Problem: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility CSV ledgers and publication-grade V2 figures for thermoelectric current-pair determinant convergence, 25-point rank grids, 40-case OOD recovery, and 177-record teMatDb holdout.",
+  "description": "Reproducibility CSVs, V2 vector figures, and scripts for 37_J47.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "thermoelectric",
-    "inverse-problem",
-    "current-pair",
-    "observability",
-    "sensitivity-rank"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

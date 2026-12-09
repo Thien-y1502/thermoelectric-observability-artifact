@@ -32,7 +32,7 @@ def load_csv(path: Path) -> List[Dict[str, str]]:
 
 
 def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
-    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.6)
+    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.15), gridspec_kw={"wspace": 0.28})
 
     j2_vals = [float(r["j2"]) for r in asym_rows]
@@ -40,7 +40,7 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
     ax_a.semilogx(j2_vals, ratios, color=qk.OI["blue"], marker="o", markersize=6.2, linewidth=1.8, label="Numerical / leading ratio")
     ax_a.axhline(1.0, color=qk.OI["green"], linestyle="--", linewidth=1.25, label="Asymptotic limit (1.0)")
 
-    lbl_offsets = [(0.0, -0.022), (0.0, -0.024), (0.0, -0.024), (-0.0025, 0.015)]
+    lbl_offsets = [(0.0, -0.022), (0.0, -0.024), (0.0, -0.024), (-0.0052, -0.005)]
     for j2, rat, (dx, dy) in zip(j2_vals, ratios, lbl_offsets):
         ax_a.text(j2 + dx, rat + dy, f"{rat:.4f}", ha="center", va="center", fontsize=8.6, color=qk.OI["blue"], fontweight="bold")
 
@@ -53,7 +53,7 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
     ax_a.set_ylim(0.79, 1.03)
     ax_a.set_title("(a) Small-Current Determinant Convergence", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="major")
-    ax_a.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_a.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Worst recorded sigma_min over 25-point nonlinear grid
     pairs = ["Fixed pair\n(0.25, 1.00)", "Guided pair\n(0.10, 1.25)"]
@@ -99,7 +99,7 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
 
 
 def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
-    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.5)
+    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.25), gridspec_kw={"wspace": 0.28})
 
     names_a = ["One-current\nV, T", "Guided\n2-V", "Fixed\n2-V", "One-V\nridge"]
@@ -120,10 +120,10 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
     qk.ortho_callout(
         ax_a,
         "Thermal channel leads\n2-V schemes in OOD RMSE",
-        xy=(0.0, pooled[0]),
+        xy=(0.0, 0.0132),
         xytext=(1.15, 0.14),
         color=qk.OI["green"],
-        mode="vh",
+        mode="hv",
         fontsize=8.5,
         bold=False,
     )
@@ -158,7 +158,7 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
     ax_b.set_title(r"(b) $k_0$ Error Drives the Modality Gap", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_b.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.19)
     qk.export_figure(
@@ -175,7 +175,7 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
 
 
 def build_fig4(real_rows: List[Dict[str, str]]) -> None:
-    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.6)
+    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.20), gridspec_kw={"wspace": 0.28})
 
     props = [r"Seebeck $\alpha(T)$", r"Resistivity $\rho(T)$", r"Conductivity $\kappa(T)$"]
@@ -200,7 +200,7 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
     ax_a.set_title("(a) Mean Constitutive Holdout Error (Tail Failures)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Median relative RMSE
     m1 = ax_b.bar(x - w / 2, deg1_med, width=w, color=qk.OI["blue"], edgecolor="white", linewidth=0.8, label="Degree 1 (linear)")
@@ -216,7 +216,7 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
     ax_b.set_title("(b) Median Holdout Error (Typical Material Fit)", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_b.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     fig.subplots_adjust(left=0.08, right=0.985, top=0.88, bottom=0.17)
     qk.export_figure(
@@ -233,7 +233,7 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
 
 
 def build_fig5(grid_rows: List[Dict[str, str]]) -> None:
-    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.5)
+    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.25), gridspec_kw={"wspace": 0.14})
 
     k0_vals = sorted({float(r["k0"]) for r in grid_rows})
@@ -258,7 +258,7 @@ def build_fig5(grid_rows: List[Dict[str, str]]) -> None:
                 txt_col = "white" if val < 13.5 else qk.OI["black"]
                 ax.text(ix, iy, f"{val:.1f}", ha="center", va="center", fontsize=8.5, color=txt_col, fontweight="bold")
         ax.set_xticks(range(len(k0_vals)))
-        ax.set_xticklabels([f"{v:.2f}" if v != 0.875 and v != 1.125 else f"{v:.3f}" for v in k0_vals], fontsize=8.6)
+        ax.set_xticklabels([f"{v:.2f}" if round(v, 3) not in (0.875, 1.125) else f"{v:.3f}" for v in k0_vals], fontsize=8.6)
         ax.set_yticks(range(len(a_vals)))
         ax.set_yticklabels([f"{v:.2f}" for v in a_vals], fontsize=8.6)
         ax.set_xlabel(r"Thermal conductivity $k_0$", fontsize=9.5)
@@ -285,7 +285,7 @@ def build_fig5(grid_rows: List[Dict[str, str]]) -> None:
 
 
 def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
-    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.5)
+    preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.25), gridspec_kw={"wspace": 0.28})
 
     settings = [0, 1, 2, 3]
@@ -313,7 +313,7 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
     ax_a.set_title("(a) Pooled RMSE by Truth Setting (Rank-2 Methods)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Log-scale k0 RMSE including underdetermined voltage ridge
     strats_b = [
@@ -329,10 +329,10 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
     ax_b.set_xticks(xa)
     ax_b.set_xticklabels([f"Setting {s}" for s in settings], fontsize=9.0)
     ax_b.set_ylabel(r"Conductivity $\mathrm{RMSE}(k_0)$ (log scale)", fontsize=9.5)
-    ax_b.set_ylim(0.0015, 2.4)
+    ax_b.set_ylim(0.0015, 4.2)
     ax_b.set_title(r"(b) Conductivity $k_0$ Recovery Across Settings", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_b.legend(loc="upper right", ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.6, columnspacing=0.9, handlelength=1.8, handletextpad=0.45)
 
     fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.19)
     qk.export_figure(
