@@ -36,7 +36,7 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
     preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.25), gridspec_kw={"wspace": 0.28})
 
-    names_a = ["One-current\nV, T", "Guided\n2-V", "Fixed\n2-V", "One-V\nridge"]
+    names_a = ["One-current\nV, T", "Guided\n2-V", "Fixed\n2-V", "Voltage\nridge"]
     pooled = [
         float(ood_rows[2]["pooled_rmse"]),
         float(ood_rows[1]["pooled_rmse"]),
@@ -54,13 +54,14 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
         h = rect.get_height()
         ax_a.text(rect.get_x() + rect.get_width() / 2, h * 1.18, f"{h:.4f}", ha="center", va="bottom", fontsize=8.6, color=col, fontweight="bold")
 
-    qk.ortho_callout(
+    qk.add_clean_lateral_callout(
         ax_a,
-        "Thermal channel leads\n2-V schemes in OOD RMSE",
-        xy=(0.0, 0.0132),
-        xytext=(1.15, 0.14),
+        xy=(0.0, 0.0115),
+        xytext=(0.45, 0.175),
+        text="Thermal channel leads\n2-V schemes in OOD RMSE",
         color=qk.OI["green"],
-        mode="hv",
+        side="right",
+        shrinkB=6.0,
         fontsize=8.5,
         bold=False,
     )
@@ -73,19 +74,27 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
 
-    # Panel (b): Coordinatewise decomposition (Fixed 2-V, One-current V-T, Voltage ridge)
-    coord_rows = [ood_rows[2], ood_rows[0], ood_rows[3]]
-    labels_b = ["One-current V, T", "Fixed 2-V", "Voltage ridge"]
-    cols_b = [qk.OI["green"], qk.OI["orange"], qk.OI["purple"]]
+    # Panel (b): Coordinatewise decomposition (all 4 methods matching Panel a; Guided 2-V pooled from TRUTH_CSV)
+    truth_rows = load_csv(TRUTH_CSV)
+    guided_k0 = float(np.sqrt(np.mean([float(r["rmse_k0"]) ** 2 for r in truth_rows if r["strategy"] == "Guided two voltage"])))
+    guided_a = float(np.sqrt(np.mean([float(r["rmse_a"]) ** 2 for r in truth_rows if r["strategy"] == "Guided two voltage"])))
+    coord_vals = [
+        (float(ood_rows[2]["k0_rmse"]), float(ood_rows[2]["a_rmse"])),
+        (guided_k0, guided_a),
+        (float(ood_rows[0]["k0_rmse"]), float(ood_rows[0]["a_rmse"])),
+        (float(ood_rows[3]["k0_rmse"]), float(ood_rows[3]["a_rmse"])),
+    ]
+    labels_b = ["One-current V, T", "Guided 2-V", "Fixed 2-V", "Voltage ridge"]
+    cols_b = [qk.OI["green"], qk.OI["blue"], qk.OI["orange"], qk.OI["purple"]]
     xb = np.arange(2, dtype=float)
-    w = 0.25
-    for idx, (row, lbl, col) in enumerate(zip(coord_rows, labels_b, cols_b)):
-        vals = [float(row["k0_rmse"]), float(row["a_rmse"])]
-        off = (idx - 1) * w
-        bars = ax_b.bar(xb + off, vals, width=w, color=col, edgecolor="white", linewidth=0.8, label=lbl)
+    w = 0.195
+    for idx, (vals, lbl, col) in enumerate(zip(coord_vals, labels_b, cols_b)):
+        off = (idx - 1.5) * w
+        bars = ax_b.bar(xb + off, vals, width=w, color=col, edgecolor="white", linewidth=0.75, label=lbl)
         for rect in bars:
             h = rect.get_height()
-            ax_b.text(rect.get_x() + rect.get_width() / 2, h * 1.18, f"{h:.4f}", ha="center", va="bottom", fontsize=8.5, color=col, fontweight="bold")
+            y_mult = 1.52 if idx in (1, 3) else 1.15
+            ax_b.text(rect.get_x() + rect.get_width() / 2, h * y_mult, f"{h:.4f}", ha="center", va="bottom", fontsize=8.5, color=col, fontweight="bold")
 
     ax_b.set_yscale("log")
     ax_b.set_xticks(xb)
@@ -105,7 +114,7 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
         FIG_DIR / "fig3",
         "fig3",
         overleaf_pdf=OVERLEAF_DIR / "fig3.pdf",
-        source_csvs=[OOD_CSV],
+        source_csvs=[OOD_CSV, TRUTH_CSV],
         preset="ieee_journal",
         dpi=600,
         notes="Pooled and coordinatewise out-of-distribution RMSE across 40 truth/seed cases comparing T/V, 2-V, and ridge.",

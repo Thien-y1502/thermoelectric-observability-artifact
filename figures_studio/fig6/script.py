@@ -67,16 +67,16 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
         ("One-current V-T", "One-current V, T", qk.OI["green"], "D", "-"),
         ("Guided two voltage", "Guided 2-V", qk.OI["blue"], "o", "--"),
         ("Fixed two voltage", "Fixed 2-V", qk.OI["orange"], "s", "-."),
-        ("Voltage-only ridge", r"Voltage ridge (rank $\leq$ 1)", qk.OI["purple"], "^", ":"),
+        ("Voltage-only ridge", r"Voltage ridge ($\mathrm{rank} \leq 1$)", qk.OI["purple"], "^", ":"),
     ]
     for s_key, label, col, mkr, ls in strats_b:
         vals = [float(by_ts[(s, s_key)]["rmse_k0"]) for s in settings]
         ax_b.semilogy(xa, vals, color=col, linestyle=ls, marker=mkr, markersize=5.8, linewidth=1.6, label=label)
 
     ax_b.set_xticks(xa)
-    ax_b.set_xticklabels([f"Setting {s}" for s in settings], fontsize=9.0)
+    ax_b.set_xticklabels([f"Setting {s}\n(n = 10)" for s in settings], fontsize=8.8)
     ax_b.set_ylabel(r"Conductivity $\mathrm{RMSE}(k_0)$ (log scale)", fontsize=9.5)
-    ax_b.set_ylim(0.0015, 4.2)
+    ax_b.set_ylim(0.0015, 1.0)
     ax_b.set_title(r"(b) Conductivity $k_0$ Recovery Across Settings", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
 

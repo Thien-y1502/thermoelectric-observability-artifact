@@ -2,26 +2,30 @@
   "stem": "fig3",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T03:06:50.333008+00:00",
+  "generated_utc": "2026-12-09T05:44:13.158393+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig3.pdf",
-      "sha256": "ba64c29e3ccce32c0b890f4dcdbf4ca83b947ac6dac9ff22f24cfcc05e2f5a4d"
+      "sha256": "84f55fb82d80bf068a34d6b54a124c02b80893d7e8917c5c9e128fcc10ba443a"
     },
     "svg": {
       "file": "fig3.svg",
-      "sha256": "abfcd1818f85b923aa6035d6efe8b387ab5eab3cd1d556899add63405c729bac"
+      "sha256": "5ece8dc927bdfc0a73f8722d429f95c2a98af091d933a769920ec45d7236b40e"
     },
     "png": {
       "file": "fig3.png",
-      "sha256": "8082f3ad39c8643a7cb3308caf85049cb535ec517dac9387f1eda7a0b5c464d5"
+      "sha256": "d767229edb11102ba5d1fb810a771ccefda4dfe30f27330f0b5603fa8847a0fa"
     }
   },
   "source_csvs": [
     {
       "path": "frozen_te_ood_summary.csv",
       "sha256": "1241ce65c006ceb4afb907cfa85a66ec09fac76c3fbcd35b0109e396305efe0f"
+    },
+    {
+      "path": "frozen_te_ood_by_truth.csv",
+      "sha256": "cf7d5ff41c11c8ba679587c97329c9de35f19679ab7e973f818a326ef94e15b9"
     }
   ],
   "notes": "Pooled and coordinatewise out-of-distribution RMSE across 40 truth/seed cases comparing T/V, 2-V, and ridge."

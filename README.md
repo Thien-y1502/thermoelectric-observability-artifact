@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Frozen CSV ledgers, teMatDb holdout metrics, and reproducible V2 figure scripts for Current-Pair Voltage Observability.
+Frozen CSV ledgers, teMatDb holdout metrics, and Stage 6 V2 figure scripts.
 
 ## Repository Structure
 

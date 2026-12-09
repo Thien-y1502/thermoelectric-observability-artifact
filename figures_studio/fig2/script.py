@@ -65,21 +65,23 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
         h = rect.get_height()
         ax_b.text(rect.get_x() + rect.get_width() / 2, h + 0.00018, f"{h:.6f}", ha="center", va="bottom", fontsize=8.8, color=col, fontweight="bold")
 
-    qk.ortho_callout(
+    qk.add_clean_lateral_callout(
         ax_b,
-        "2.16x local conditioning gain\n" + r"(both rank 2; 1-V rank $\leq$ 1)",
-        xy=(0.95, 0.0044),
-        xytext=(0.14, 0.0046),
+        xy=(0.77, 0.00510),
+        xytext=(-0.34, 0.00545),
+        text=r"$2.16\times$ local conditioning gain" + "\n" + r"(both rank $2$; 1-V rank $\leq 1$)",
         color=qk.OI["blue"],
-        mode="hv",
+        side="right",
+        shrinkB=6.0,
         fontsize=8.5,
         bold=False,
     )
 
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(pairs, fontsize=9.0)
+    ax_b.set_xlim(-0.48, 1.48)
     ax_b.set_ylabel(r"Minimum $\sigma_{\min}(S_{2V})$ (25-point grid)", fontsize=9.5)
-    ax_b.set_ylim(0, 0.0063)
+    ax_b.set_ylim(0, 0.0065)
     ax_b.set_title("(b) Nonlinear Two-Voltage Conditioning Floor", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)

@@ -19,21 +19,21 @@
 \begin{tikzpicture}[
   >=Stealth,
   font=\rmfamily\fontsize{9.5}{11.2}\selectfont,
-  node distance=0.85cm and 0.72cm,
+  node distance=0.85cm and 0.78cm,
   pipe/.style={
     draw=oiBlue, line width=1.05pt, rounded corners=3pt,
     fill=oiFillBlue, text=oiInk, align=center,
-    minimum width=3.40cm, minimum height=1.55cm, inner sep=6pt
+    minimum width=3.65cm, text width=3.35cm, minimum height=1.55cm, inner sep=6pt
   },
   check/.style={
     draw=oiGreen, line width=1.05pt, rounded corners=3pt,
     fill=oiFillGreen, text=oiInk, align=center,
-    minimum width=3.65cm, minimum height=1.35cm, inner sep=6pt
+    minimum width=3.65cm, text width=3.35cm, minimum height=1.55cm, inner sep=6pt
   },
   ctrl/.style={
     draw=oiOrange, line width=1.05pt, rounded corners=3pt,
     fill=oiFillOrange, text=oiInk, align=center,
-    minimum width=3.65cm, minimum height=1.35cm, inner sep=6pt
+    minimum width=3.65cm, text width=3.35cm, minimum height=1.55cm, inner sep=6pt
   },
   edge/.style={->, line width=1.15pt, color=oiInk},
   aux/.style={->, dashed, line width=1.05pt, color=oiGreen},
@@ -62,7 +62,7 @@
 
 \node[pipe, right=of volt] (cert) {%
   \textbf{4. Rank \& Stress Audit}\\[2pt]
-  Rank$(S_{2V}) = 2$, $\sigma_{\min}$ grid,\\
+  $\mathrm{rank}(S_{2V}) = 2$, $\sigma_{\min}$ grid,\\
   and $40$-case OOD recovery};
 
 \draw[edge] (setup.east) -- (bvp.west);
