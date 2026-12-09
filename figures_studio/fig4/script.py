@@ -58,7 +58,6 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
     ax_a.set_title("(a) Mean Constitutive Holdout Error (Tail Failures)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Median relative RMSE
     m1 = ax_b.bar(x - w / 2, deg1_med, width=w, color=qk.OI["blue"], edgecolor="white", linewidth=0.8, label="Degree 1 (linear)")
@@ -74,9 +73,10 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
     ax_b.set_title("(b) Median Holdout Error (Typical Material Fit)", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
-    fig.subplots_adjust(left=0.08, right=0.985, top=0.88, bottom=0.17)
+    fig.set_size_inches(preset["width_2col"], 3.35)
+    fig.subplots_adjust(left=0.08, right=0.985, top=0.80, bottom=0.17)
+    qk.place_top_legend(fig, ncol=2, y=0.895, fontsize=9.0, top_margin=0.80)
     qk.export_figure(
         fig,
         FIG_DIR / "fig4",
@@ -88,7 +88,6 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
         notes="Mean vs median relative extrapolation RMSE across 177 digitized teMatDb material records (70% fit / 30% holdout).",
     )
     plt.close(fig)
-
 
 if __name__ == "__main__":
     build_fig4(load_csv(REAL_CSV))

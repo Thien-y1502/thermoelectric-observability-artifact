@@ -53,7 +53,6 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
     ax_a.set_ylim(0.79, 1.03)
     ax_a.set_title("(a) Small-Current Determinant Convergence", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="major")
-    ax_a.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Worst recorded sigma_min over 25-point nonlinear grid
     pairs = ["Fixed pair\n(0.25, 1.00)", "Guided pair\n(0.10, 1.25)"]
@@ -84,7 +83,9 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
 
-    fig.subplots_adjust(left=0.09, right=0.985, top=0.88, bottom=0.19)
+    fig.set_size_inches(preset["width_2col"], 3.35)
+    fig.subplots_adjust(left=0.09, right=0.985, top=0.80, bottom=0.18)
+    qk.place_top_legend(fig, ncol=2, y=0.895, fontsize=9.0, top_margin=0.80)
     qk.export_figure(
         fig,
         FIG_DIR / "fig2",
@@ -110,8 +111,11 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
         float(ood_rows[3]["pooled_rmse"]),
     ]
     cols_a = [qk.OI["green"], qk.OI["blue"], qk.OI["orange"], qk.OI["purple"]]
+    leg_names_a = ["One-current V, T", "Guided 2-V", "Fixed 2-V", "Voltage ridge"]
     xa = np.arange(len(names_a), dtype=float)
     bars_a = ax_a.bar(xa, pooled, width=0.52, color=cols_a, edgecolor="white", linewidth=0.9)
+    for rect, lnm in zip(bars_a, leg_names_a):
+        rect.set_label(lnm)
     ax_a.set_yscale("log")
     for rect, col in zip(bars_a, cols_a):
         h = rect.get_height()
@@ -158,9 +162,11 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
     ax_b.set_title(r"(b) $k_0$ Error Drives the Modality Gap", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.19)
+    handles_a, labels_a = ax_a.get_legend_handles_labels()
+    fig.set_size_inches(preset["width_2col"], 3.40)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.80, bottom=0.18)
+    qk.place_top_legend(fig, handles=handles_a, labels=labels_a, ncol=4, y=0.895, fontsize=9.0, top_margin=0.80)
     qk.export_figure(
         fig,
         FIG_DIR / "fig3",
@@ -200,7 +206,6 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
     ax_a.set_title("(a) Mean Constitutive Holdout Error (Tail Failures)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Median relative RMSE
     m1 = ax_b.bar(x - w / 2, deg1_med, width=w, color=qk.OI["blue"], edgecolor="white", linewidth=0.8, label="Degree 1 (linear)")
@@ -216,9 +221,10 @@ def build_fig4(real_rows: List[Dict[str, str]]) -> None:
     ax_b.set_title("(b) Median Holdout Error (Typical Material Fit)", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
-    fig.subplots_adjust(left=0.08, right=0.985, top=0.88, bottom=0.17)
+    fig.set_size_inches(preset["width_2col"], 3.35)
+    fig.subplots_adjust(left=0.08, right=0.985, top=0.80, bottom=0.17)
+    qk.place_top_legend(fig, ncol=2, y=0.895, fontsize=9.0, top_margin=0.80)
     qk.export_figure(
         fig,
         FIG_DIR / "fig4",
@@ -313,7 +319,6 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
     ax_a.set_title("(a) Pooled RMSE by Truth Setting (Rank-2 Methods)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Log-scale k0 RMSE including underdetermined voltage ridge
     strats_b = [
@@ -332,9 +337,11 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
     ax_b.set_ylim(0.0015, 4.2)
     ax_b.set_title(r"(b) Conductivity $k_0$ Recovery Across Settings", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="upper right", ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.6, columnspacing=0.9, handlelength=1.8, handletextpad=0.45)
 
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.19)
+    handles_b, labels_b = ax_b.get_legend_handles_labels()
+    fig.set_size_inches(preset["width_2col"], 3.45)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.77, bottom=0.18)
+    qk.place_top_legend(fig, handles=handles_b, labels=labels_b, ncol=2, y=0.875, fontsize=9.0, top_margin=0.77)
     qk.export_figure(
         fig,
         FIG_DIR / "fig6",

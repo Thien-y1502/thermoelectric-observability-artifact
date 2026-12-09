@@ -54,7 +54,6 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
     ax_a.set_ylim(0.79, 1.03)
     ax_a.set_title("(a) Small-Current Determinant Convergence", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="major")
-    ax_a.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Worst recorded sigma_min over 25-point nonlinear grid
     pairs = ["Fixed pair\n(0.25, 1.00)", "Guided pair\n(0.10, 1.25)"]
@@ -85,7 +84,9 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
 
-    fig.subplots_adjust(left=0.09, right=0.985, top=0.88, bottom=0.19)
+    fig.set_size_inches(preset["width_2col"], 3.35)
+    fig.subplots_adjust(left=0.09, right=0.985, top=0.80, bottom=0.18)
+    qk.place_top_legend(fig, ncol=2, y=0.895, fontsize=9.0, top_margin=0.80)
     qk.export_figure(
         fig,
         FIG_DIR / "fig2",
@@ -97,7 +98,6 @@ def build_fig2(asym_rows: List[Dict[str, str]]) -> None:
         notes="Small-current determinant ratio convergence and 25-point nonlinear grid conditioning floor.",
     )
     plt.close(fig)
-
 
 if __name__ == "__main__":
     build_fig2(load_csv(ASYM_CSV))

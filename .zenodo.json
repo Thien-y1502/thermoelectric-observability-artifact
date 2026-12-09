@@ -1,6 +1,6 @@
 {
   "title": "Current-Pair Voltage Observability in a Reduced Thermoelectric Boundary-Value Inverse Problem: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility CSVs, V2 vector figures, and scripts for 37_J47.",
+  "description": "Frozen CSV ledgers, teMatDb holdout metrics, and reproducible V2 figure scripts for Current-Pair Voltage Observability.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility CSVs, V2 vector figures, and scripts for 37_J47.
+Frozen CSV ledgers, teMatDb holdout metrics, and reproducible V2 figure scripts for Current-Pair Voltage Observability.
 
 ## Repository Structure
 

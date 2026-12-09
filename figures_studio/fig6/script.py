@@ -61,7 +61,6 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
     ax_a.set_title("(a) Pooled RMSE by Truth Setting (Rank-2 Methods)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
     # Panel (b): Log-scale k0 RMSE including underdetermined voltage ridge
     strats_b = [
@@ -80,9 +79,11 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
     ax_b.set_ylim(0.0015, 4.2)
     ax_b.set_title(r"(b) Conductivity $k_0$ Recovery Across Settings", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="upper right", ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.6, columnspacing=0.9, handlelength=1.8, handletextpad=0.45)
 
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.19)
+    handles_b, labels_b = ax_b.get_legend_handles_labels()
+    fig.set_size_inches(preset["width_2col"], 3.45)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.77, bottom=0.18)
+    qk.place_top_legend(fig, handles=handles_b, labels=labels_b, ncol=2, y=0.875, fontsize=9.0, top_margin=0.77)
     qk.export_figure(
         fig,
         FIG_DIR / "fig6",
@@ -94,7 +95,6 @@ def build_fig6(truth_rows: List[Dict[str, str]]) -> None:
         notes="Disaggregated OOD parameter errors across 4 held-out truth settings (10 seeds per setting).",
     )
     plt.close(fig)
-
 
 if __name__ == "__main__":
     build_fig6(load_csv(TRUTH_CSV))

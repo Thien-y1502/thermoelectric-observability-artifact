@@ -44,8 +44,11 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
         float(ood_rows[3]["pooled_rmse"]),
     ]
     cols_a = [qk.OI["green"], qk.OI["blue"], qk.OI["orange"], qk.OI["purple"]]
+    leg_names_a = ["One-current V, T", "Guided 2-V", "Fixed 2-V", "Voltage ridge"]
     xa = np.arange(len(names_a), dtype=float)
     bars_a = ax_a.bar(xa, pooled, width=0.52, color=cols_a, edgecolor="white", linewidth=0.9)
+    for rect, lnm in zip(bars_a, leg_names_a):
+        rect.set_label(lnm)
     ax_a.set_yscale("log")
     for rect, col in zip(bars_a, cols_a):
         h = rect.get_height()
@@ -92,9 +95,11 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
     ax_b.set_title(r"(b) $k_0$ Error Drives the Modality Gap", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=9.0)
 
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.19)
+    handles_a, labels_a = ax_a.get_legend_handles_labels()
+    fig.set_size_inches(preset["width_2col"], 3.40)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.80, bottom=0.18)
+    qk.place_top_legend(fig, handles=handles_a, labels=labels_a, ncol=4, y=0.895, fontsize=9.0, top_margin=0.80)
     qk.export_figure(
         fig,
         FIG_DIR / "fig3",
@@ -106,7 +111,6 @@ def build_fig3(ood_rows: List[Dict[str, str]]) -> None:
         notes="Pooled and coordinatewise out-of-distribution RMSE across 40 truth/seed cases comparing T/V, 2-V, and ridge.",
     )
     plt.close(fig)
-
 
 if __name__ == "__main__":
     build_fig3(load_csv(OOD_CSV))
